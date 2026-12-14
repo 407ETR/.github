@@ -1,0 +1,43 @@
+# 407ETR Java app migrating from Jenkins: remove (or restore) the legacy Jenkins ArgoCD app config
+# (config-gha java-remove-legacy-argocd-app.yml). Run once per env before the first GitHub Actions deploy there.
+# TODO: replace <team-name> with your team (same value as in the deploy workflow).
+name: RemoveLegacyArgoCDApp
+
+run-name: ${{ inputs.mode }} legacy ArgoCD app in ${{ inputs.environment }}${{ inputs.dry-run && ' (dry run)' || '' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment'
+        type: choice
+        options: [dev, qa]
+        default: dev
+      mode:
+        description: 'delete = remove the legacy Jenkins ArgoCD app config; restore = roll back'
+        type: choice
+        options: [delete, restore]
+        default: delete
+      dry-run:
+        description: 'Only report what would be done'
+        type: boolean
+        default: true
+      restore-commit:
+        description: 'restore only: commit id printed by the delete run'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write # Vault OIDC login in config-gha (when vault-auth is oidc)
+
+jobs:
+  remove:
+    uses: 407ETR/config-gha/.github/workflows/java-remove-legacy-argocd-app.yml@main
+    with:
+      environment: ${{ inputs.environment }}
+      namespace: '<team-name>'
+      mode: ${{ inputs.mode }}
+      dry-run: ${{ inputs.dry-run }}
+      restore-commit: ${{ inputs.restore-commit }}
+    secrets: inherit

@@ -1,0 +1,32 @@
+# 407ETR Java app: promote the image currently in qa to uat (config-gha java-promotion-uat.yml).
+# Needs a change request and approval in the GitHub environment 'uat'; only images built from main or release-* can be promoted.
+# TODO: replace <team-name> with your team (same value as in the deploy workflow).
+name: PromotionUAT
+
+run-name: Promote the current qa image to uat (${{ inputs.change-request }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      change-request:
+        description: 'Change request number (CHG...)'
+        required: true
+      liquibase-context:
+        description: 'Liquibase context filter'
+        required: false
+        default: 'default'
+
+permissions:
+  contents: read
+  deployments: write
+  id-token: write # Vault OIDC login in config-gha
+
+jobs:
+  promote:
+    uses: 407ETR/config-gha/.github/workflows/java-promotion-uat.yml@main
+    with:
+      namespace: '<team-name>'
+      change-request: ${{ inputs.change-request }}
+      liquibase-context: ${{ inputs.liquibase-context }}
+      vault-auth: 'oidc'
+    secrets: inherit

@@ -1,0 +1,26 @@
+# 407ETR Java app: build, then deploy to ROSA dev (config-gha java-deployment.yml).
+# TODO: replace <team-name> with your team (OpenShift namespace dev-<team-name>, ECR repo <team-name>)
+# and set app-profile to your chart profile (springboot-api, quarkus-api, springboot-subscriber, ...).
+name: BuildAndDeployDEV
+
+# Push to $default-branch (or a manual run): build and deploy to dev. Push to any other branch: build and test only.
+# No pull_request trigger: the push run already reports on the PR.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+  id-token: write # Vault OIDC login in config-gha
+
+jobs:
+  deploy:
+    uses: 407ETR/config-gha/.github/workflows/java-deployment.yml@main
+    with:
+      namespace: '<team-name>'
+      app-profile: 'springboot-api'
+      skip-deployment: ${{ github.event_name == 'push' && github.ref != 'refs/heads/$default-branch' }}
+      vault-auth: 'oidc'
+    secrets: inherit

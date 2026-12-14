@@ -1,0 +1,12 @@
+{
+  "name": "ROSA Java: build and deploy to dev",
+  "description": "Build every branch push; deploy to ROSA dev on push to the default branch or a manual run (407ETR/config-gha).",
+  "iconName": "octicon rocket",
+  "categories": [
+    "Deployment",
+    "Java"
+  ],
+  "filePatterns": [
+    "^pom\\.xml$"
+  ]
+}

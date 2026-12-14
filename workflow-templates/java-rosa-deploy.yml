@@ -1,6 +1,8 @@
 # 407ETR Java app: build, then deploy to ROSA dev (config-gha java-deployment.yml).
 # TODO: replace <team-name> with your team (OpenShift namespace dev-<team-name>, ECR repo <team-name>)
 # and set app-profile to your chart profile (springboot-api, quarkus-api, springboot-subscriber, ...).
+# Use only if this repo has no deploy (BuildAndDeployDEV) workflow yet. If one exists (any file name), edit it instead or delete it:
+# two workflows with the same triggers both run (every push to the default branch deploys twice).
 name: BuildAndDeployDEV
 
 # Push to $default-branch (or a manual run): build and deploy to dev. Push to any other branch: build and test only.

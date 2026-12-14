@@ -1,6 +1,8 @@
 # 407ETR Java app migrating from Jenkins: remove (or restore) the legacy Jenkins ArgoCD app config
 # (config-gha java-remove-legacy-argocd-app.yml). Run once per env before the first GitHub Actions deploy there.
 # TODO: replace <team-name> with your team (same value as in the deploy workflow).
+# Use only if this repo has no legacy ArgoCD removal workflow yet. If one exists (any file name), edit it instead or delete it:
+# it is manual only, so a second copy just duplicates the entry in the Actions list.
 name: RemoveLegacyArgoCDApp
 
 run-name: ${{ inputs.mode }} legacy ArgoCD app in ${{ inputs.environment }}${{ inputs.dry-run && ' (dry run)' || '' }}

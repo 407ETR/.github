@@ -1,0 +1,12 @@
+{
+  "name": "ROSA Java: remove legacy Jenkins ArgoCD app",
+  "description": "One-off migration from Jenkins: remove or restore the legacy ArgoCD app config in dev/qa (407ETR/config-gha).",
+  "iconName": "octicon trash",
+  "categories": [
+    "Deployment",
+    "Java"
+  ],
+  "filePatterns": [
+    "^pom\\.xml$"
+  ]
+}

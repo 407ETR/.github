@@ -1,0 +1,29 @@
+# 407ETR Java app: promote the dev image to qa (config-gha java-promotion-qa.yml).
+# TODO: replace <team-name> with your team (same value as in the deploy workflow).
+# Use only if this repo has no qa promotion workflow yet. If one exists (any file name), edit it instead or delete it:
+# it is manual only, so a second copy just duplicates the entry in the Actions list.
+name: PromotionQA
+
+run-name: Promote ${{ inputs.image-tag || 'latest dev image' }} to qa
+
+on:
+  workflow_dispatch:
+    inputs:
+      image-tag:
+        description: 'Image tag to promote (from the dev deployment summary or the Environments page). Empty = the tag currently deployed in dev'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  deployments: write
+  id-token: write # Vault OIDC login in config-gha
+
+jobs:
+  promote:
+    uses: 407ETR/config-gha/.github/workflows/java-promotion-qa.yml@main
+    with:
+      namespace: '<team-name>'
+      image-tag: ${{ inputs.image-tag }}
+      vault-auth: 'oidc'
+    secrets: inherit

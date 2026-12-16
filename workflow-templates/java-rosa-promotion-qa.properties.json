@@ -1,0 +1,12 @@
+{
+  "name": "ROSA Java: promote to qa",
+  "description": "Promote the dev image to qa (407ETR/config-gha).",
+  "iconName": "octicon arrow-up",
+  "categories": [
+    "Deployment",
+    "Java"
+  ],
+  "filePatterns": [
+    "^pom\\.xml$"
+  ]
+}

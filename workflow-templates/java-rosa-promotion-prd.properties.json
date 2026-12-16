@@ -1,0 +1,12 @@
+{
+  "name": "ROSA Java: promote to prd",
+  "description": "Promote the uat image to prd with a change request and approval (407ETR/config-gha).",
+  "iconName": "octicon arrow-up",
+  "categories": [
+    "Deployment",
+    "Java"
+  ],
+  "filePatterns": [
+    "^pom\\.xml$"
+  ]
+}

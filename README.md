@@ -26,8 +26,10 @@ GitHub suggests these templates for repos with a `pom.xml` at the root.
 ### Behaviour
 
 - **Deploy (`BuildAndDeployDEV`):**
-  - a push to any branch other than the default branch builds and tests only;
-  - a push to the default branch, or a manual run, also deploys to dev;
+  - a push to the default branch builds and deploys to dev;
+  - a push to any other branch builds and tests only;
+  - a manual run from the default branch always builds and deploys;
+  - a manual run from any other branch builds only, unless the `deploy` checkbox is ticked (GitHub shows the checkbox for every branch; it's ignored on the default branch);
   - there is no `pull_request` trigger, because the push run already reports its status on the PR.
 - **Promotions:**
   - qa: promotes the current dev image or a given image tag. `allow-any-branch` is for testing only.

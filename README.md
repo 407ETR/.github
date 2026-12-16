@@ -49,6 +49,8 @@ GitHub suggests these templates for repos with a `pom.xml` at the root.
 3. Replace `<team-name>` with your team (it becomes the `<env>-<team-name>` OpenShift namespace and the image repository). Use the same value in every workflow of the repo.
 4. Deploy template only: set `app-profile` (`springboot-api`, `quarkus-api`, `springboot-subscriber`, ...).
 5. Create the GitHub environments the pipeline needs (`dev`, `qa`, `uat`, `prd`), with required reviewers for `uat` and `prd`.
+   - For `uat` and `prd`, also set **Deployment branches and tags** to *Selected branches*: `main` and `release-*`. Promotions can then only run from those branches.
+   - This needs repo admin, and templates can't set it.
 
 See the config-gha README and its `migration/README.md` for the full pipeline and the migration steps from Jenkins.
 

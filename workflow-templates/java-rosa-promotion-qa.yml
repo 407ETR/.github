@@ -13,10 +13,6 @@ on:
         description: 'Image tag to promote (from the dev deployment summary or the Environments page). Empty = the tag currently deployed in dev'
         required: false
         default: ''
-      allow-any-branch:
-        description: 'Allow an image built from a branch other than main or release-* (testing only)'
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -29,6 +25,5 @@ jobs:
     with:
       namespace: '<team-name>'
       image-tag: ${{ inputs.image-tag }}
-      allow-any-branch: ${{ inputs.allow-any-branch }}
       vault-auth: 'oidc'
     secrets: inherit

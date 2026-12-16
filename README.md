@@ -32,10 +32,10 @@ GitHub suggests these templates for repos with a `pom.xml` at the root.
   - a manual run from any other branch builds only, unless the `deploy` checkbox is ticked (GitHub shows the checkbox for every branch; it's ignored on the default branch);
   - there is no `pull_request` trigger, because the push run already reports its status on the PR.
 - **Promotions:**
-  - qa: promotes the current dev image or a given image tag. `allow-any-branch` is for testing only.
+  - qa: promotes the current dev image or a given image tag. Only images built from `main` or `release-*` are accepted.
   - uat: promotes the image currently in qa.
   - prd: promotes the image currently in uat.
-  - uat and prd only accept images built from `main` or `release-*`, and need approval in the repo's `uat` / `prd` GitHub environment.
+  - uat and prd take whatever is deployed in the env below (no branch check), and need a `CHG` number and approval in the repo's `uat` / `prd` GitHub environment.
 - **Remove legacy ArgoCD app:** run once per env (dev, qa) before the first GitHub Actions deploy there. It defaults to a dry run; `restore` rolls back using the commit id printed by the delete run.
 - **Vault:** every template grants `id-token: write`.
   - deploy, qa and uat use GitHub OIDC (`vault-auth: 'oidc'`);

@@ -1,5 +1,5 @@
 # 407ETR Java app: promote the image currently in qa to uat (config-gha java-promotion-uat.yml).
-# Needs a change request and approval in the GitHub environment 'uat'; only images built from main or release-* can be promoted.
+# Needs a change request and approval in the GitHub environment 'uat'; it promotes whatever is currently deployed in the env below.
 # TODO: replace <team-name> with your team (same value as in the deploy workflow).
 # Use only if this repo has no uat promotion workflow yet. If one exists (any file name), edit it instead or delete it:
 # it is manual only, so a second copy just duplicates the entry in the Actions list.
